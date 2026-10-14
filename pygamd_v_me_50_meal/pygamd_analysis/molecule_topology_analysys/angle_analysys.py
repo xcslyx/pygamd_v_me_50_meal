@@ -19,7 +19,7 @@ class AngleAnalysys:
         os.makedirs(self.sys_topol_path, exist_ok=True)
 
         self.angle_path = os.path.join(self.sys_topol_path, "angle/")
-        os.makedirs(self.angle_path, exist_ok=True)
+        utils.create_folder("angle/", self.sys_topol_path, overwrite=True)
 
         self.balance_cut = input("请输入需要截取的平衡后的文件索引，格式为 'START-END', 例如: 1000-2000, 直接回车则不截取: ")
 
