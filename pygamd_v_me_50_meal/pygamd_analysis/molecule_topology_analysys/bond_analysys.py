@@ -39,6 +39,7 @@ class BondAnalysys:
     def get_bond_length_parallel(self):
         files = os.listdir(self.xml_path)
         if self.balance_cut:
+            print(f"截取文件索引范围: {self.balance_cut}")
             start, end = list(map(int, self.balance_cut.split('-')))
             files = files[start: end+1]
         
