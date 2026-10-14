@@ -19,6 +19,8 @@ class BondAnalysys:
         self.bond_path = os.path.join(self.sys_topol_path, "bond/")
         os.makedirs(self.bond_path, exist_ok=True)
 
+        self.balance_cut = input("请输入需要截取的平衡后的文件索引，格式为 'START-END', 例如: 1000-2000, 直接回车则不截取: ")
+
 
     def get_bond_length(self, file_name: str):
         position_list: np.ndarray = XMLDataExtractor(self.xml_path + file_name).extract_position_data()
@@ -36,6 +38,9 @@ class BondAnalysys:
      
     def get_bond_length_parallel(self):
         files = os.listdir(self.xml_path)
+        if self.balance_cut:
+            start, end = list(map(int, self.balance_cut.split('-')))
+            files = files[start: end+1]
         
         with Pool(processes=4) as pool:
                 # 使用 tqdm 包装可迭代对象

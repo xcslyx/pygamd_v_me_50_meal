@@ -45,6 +45,9 @@ class ContactMapCalculator:
 
         self.chain_path = os.path.join(self.path, f"chain_xyz/")
 
+        if mp.get_start_method(allow_none=True) is None:
+            mp.set_start_method('spawn')
+
         if torch.cuda.is_available():
             print("Using GPU to calculate Contact Map. Please specify the GPU number or press Enter to use the default 0-th GPU. If you want to use CPU, please input CPU:")
             gpu_choice = input("即将使用 GPU 加速计算 Contact Map，请指定 GPU 编号，或直接回车使用默认 0 号 GPU。若想使用 CPU，请输入 CPU：")
@@ -57,9 +60,7 @@ class ContactMapCalculator:
         else:
             self.device = torch.device("cpu")
         print(f"Using device：{self.device}")
-        if mp.get_start_method(allow_none=True) is None:
-            mp.set_start_method('spawn')
-
+        
         self.cm_class = []
         self.cm_class_list = []
         self.domain_cut = []
@@ -191,7 +192,9 @@ class ContactMapCalculator:
             start, end = list(map(int, self.balance_cut.split('-')))
             files = files[start: end+1]
 
-
+        if mp.get_start_method(allow_none=True) is None:
+            mp.set_start_method('spawn')
+        
         for cm_class in self.cm_class_list:
             self.cm_class = [self.data.mol_class_list[cm_class[0]], self.data.mol_class_list[cm_class[1]]]
             self.avg_sigma_mat = torch.tensor(self.r_cut + Functions.cal_sigma_mat(self.sequence[self.cm_class[0]], self.sequence[self.cm_class[1]]),
