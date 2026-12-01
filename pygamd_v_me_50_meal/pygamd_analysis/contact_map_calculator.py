@@ -166,7 +166,7 @@ class ContactMapCalculator:
                     m.write(str(cm_matrix[i][j]))
                     m.write(' ')
                 m.write('\n')
-        
+         
         with open(os.path.join(self.cur_cm_path, name.replace(".xml", "_contact.log")),  'w') as m:
             for i in range(contact_matrix.shape[0]):
                 for j in range(contact_matrix.shape[1]):

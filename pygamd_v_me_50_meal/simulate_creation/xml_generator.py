@@ -863,7 +863,7 @@ class XMLGenerator:
         # print(new_seq)
 
         new_seq_pos = []
-        for seq in new_seq:
+        for seq in new_seq[1:]:
             # print(len(seq), seq)
             # print(seq)
             m, x, y, z = 0, 0, 0, 0
@@ -931,31 +931,48 @@ class XMLGenerator:
             f.write('<bond num="{}">\n'.format(n_atoms - 1))
             for i in range(0, n_atoms, 3):
                 # print(i)
-                f.write(f"S5-P {i} {i + 1}\n")
-                f.write(f"S-{particles_map[new_seq_pos[i + 2][0]]} {i + 1} {i + 2}\n")
-                if i != n_atoms - 3:
-                    f.write("S3-P {} {}\n".format(i + 1, i + 3))
+                # f.write(f"S5-P {i} {i + 1}\n")
+                # f.write(f"S-{particles_map[new_seq_pos[i + 2][0]]} {i + 1} {i + 2}\n")
+                # if i != n_atoms - 3:
+                #     f.write("S3-P {} {}\n".format(i + 1, i + 3))
+                f.write(f"S-{particles_map[new_seq_pos[i + 1][0]]} {i} {i + 1}\n")
+                if i + 1 != n_atoms - 1:
+                    f.write("S5-P {} {}\n".format(i, i + 2))
+                    f.write("S3-P {} {}\n".format(i + 2, i + 3))
             f.write("</bond>\n")
 
             # set angle
             f.write('<angle num="{}">\n'.format((4 * n_atoms - 11) // 3))
             for i in range(0, n_atoms, 3):
-                f.write(f"P-5S-{particles_map[new_seq_pos[i + 2][0]]} {i} {i + 1} {i + 2}\n")
-                if i != n_atoms - 3:
-                    f.write(f"S5-P-3S {i + 1} {i + 3} {i + 4}\n")
-                    f.write(f"P-3S-{particles_map[new_seq_pos[i + 2][0]]} {i + 3} {i + 1} {i + 2}\n")
-                    f.write(f"P-5S3-P {i} {i + 1} {i + 3}\n")
+                # f.write(f"P-5S-{particles_map[new_seq_pos[i + 2][0]]} {i} {i + 1} {i + 2}\n")
+                # if i != n_atoms - 3:
+                #     f.write(f"S5-P-3S {i + 1} {i + 3} {i + 4}\n")
+                #     f.write(f"P-3S-{particles_map[new_seq_pos[i + 2][0]]} {i + 3} {i + 1} {i + 2}\n")
+                #     f.write(f"P-5S3-P {i} {i + 1} {i + 3}\n")
+                if i + 1 != n_atoms - 1:
+                    f.write(f"P-5S-{particles_map[new_seq_pos[i + 1][0]]} {i + 1} {i} {i + 2}\n")
+                    f.write(f"S5-P-3S {i} {i + 2} {i + 3}\n")
+                    f.write(f"P-3S-{particles_map[new_seq_pos[i + 4][0]]} {i + 2} {i + 3} {i + 4}\n")
+                if i + 1 != n_atoms - 4 and i + 1 != n_atoms - 1:
+                    f.write(f"P-5S3-P {i + 2} {i + 3} {i + 5}\n")
             f.write("</angle>\n")
 
             # set dihedral
             f.write("<dihedral num=\"{}\">\n".format((4 * n_atoms - 14) // 3))
             for i in range(0, n_atoms, 3):
-                if i != n_atoms - 3:
-                    f.write(f"P-5S3-P-5S {i} {i + 1} {i + 3} {i + 4}\n")
-                    f.write(f"S3-P-5S-{particles_map[new_seq_pos[i + 5][0]]} {i + 1} {i + 3} {i + 4} {i + 5}\n")
-                    f.write(f"{particles_map[new_seq_pos[i + 2][0]]}-S3-P-5S {i + 2} {i + 1} {i + 3} {i + 4}\n")   
-                if i != n_atoms - 6 and i != n_atoms - 3:
-                    f.write(f"S3-P-5S3-P {i + 1} {i + 3} {i + 4} {i + 6}\n")
+                # if i != n_atoms - 3:
+                #     f.write(f"P-5S3-P-5S {i} {i + 1} {i + 3} {i + 4}\n")
+                #     f.write(f"S3-P-5S-{particles_map[new_seq_pos[i + 5][0]]} {i + 1} {i + 3} {i + 4} {i + 5}\n")
+                #     f.write(f"{particles_map[new_seq_pos[i + 2][0]]}-S3-P-5S {i + 2} {i + 1} {i + 3} {i + 4}\n")   
+                # if i != n_atoms - 6 and i != n_atoms - 3:
+                #     f.write(f"S3-P-5S3-P {i + 1} {i + 3} {i + 4} {i + 6}\n")
+                if i + 1 != n_atoms - 1:
+                    f.write(f"{particles_map[new_seq_pos[i + 1][0]]}-S3-P-5S {i + 1} {i} {i + 2} {i + 3}\n")
+                    f.write(f"S3-P-5S-{particles_map[new_seq_pos[i + 4][0]]} {i} {i + 2} {i + 3} {i + 4}\n")
+                if i + 1 != n_atoms - 4 and i + 1 != n_atoms - 1:
+                    f.write(f"P-5S3-P-5S {i + 2} {i + 3} {i + 5} {i + 6}\n")
+                if i + 1 != n_atoms - 7 and i + 1 != n_atoms - 4 and i + 1 != n_atoms - 1:
+                    f.write(f"S3-P-5S3-P {i} {i + 2} {i + 3} {i + 5}\n")
             f.write("</dihedral>\n")
 
             f.write("</configuration>\n</galamost_xml>\n")
