@@ -16,7 +16,7 @@ def str2value(value):
 
 
 def create_folder(folder_name, folder_path, overwrite=False):
-    if overwrite and folder_name in os.listdir(folder_path):
+    if overwrite and os.path.exists(os.path.join(folder_path, folder_name)):
         print(f"⚠️ {folder_name} exists, deleting...")
         shutil.rmtree(os.path.join(folder_path, folder_name))
         os.mkdir(os.path.join(folder_path, folder_name))

@@ -24,7 +24,7 @@ class RgCalculator:
         self.save_path = os.path.join(self.path, "draw_log/")
         os.makedirs(self.save_path, exist_ok=True)
 
-        self.balance_cut = input("请输入需要截取的平衡后的文件索引，索引从 1 开始，格式为‘开始,结束’，例如：1000,2000，直接回车则不截取：")
+        self.balance_cut = input("请输入需要截取的平衡后的文件索引, 索引从 1 开始, 格式为'开始-结束', 例如: 1000-2000, 直接回车则不截取: ")
 
         print(f"您当前的分子类型有：\n{self.data.molecules}")
         self.cal_class_rg = list(map(lambda x: int(x) - 1, input(f"请输入想要计算 Rg 的分子序号, 以 ',' 分隔：").split(',')))
@@ -97,7 +97,10 @@ class RgCalculator:
         if not self.balance_cut:
             chain_files = os.listdir(self.chain_path)
         else:
-            start, end = list(map(int, self.balance_cut.split(',')))
+            try:
+                start, end = list(map(int, self.balance_cut.split('-')))
+            except:
+                start, end = list(map(int, self.balance_cut.split(',')))
             chain_files = os.listdir(self.chain_path)[start - 1: end]
 
         self.cur_chain_class = None
